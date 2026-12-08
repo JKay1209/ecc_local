@@ -1,0 +1,47 @@
+control,curve,test,expected,observed,passed
+structure,P-256,subgroup order is prime (Pohlig-Hellman useless),True,True,True
+structure,P-256,not anomalous (Smart attack n != p),False,False,True
+structure,P-256,MOV embedding degree > 2000,> 2000,> 2000,True
+structure,Curve25519,subgroup order is prime (Pohlig-Hellman useless),True,True,True
+structure,Curve25519,not anomalous (Smart attack n != p),False,False,True
+structure,Curve25519,MOV embedding degree > 2000,> 2000,> 2000,True
+positive_bounded,P-256,Bounded Exhaustive recovers k < 2^12,True,True,True
+positive_bounded,P-256,Bounded BSGS recovers k < 2^20,True,True,True
+positive_bounded,Curve25519,Bounded Exhaustive recovers k < 2^12,True,True,True
+positive_bounded,Curve25519,Bounded BSGS recovers k < 2^20,True,True,True
+positive_bounded,P-256,Bounded Exhaustive recovers k < 2^12,True,True,True
+positive_bounded,P-256,Bounded BSGS recovers k < 2^20,True,True,True
+positive_bounded,Curve25519,Bounded Exhaustive recovers k < 2^12,True,True,True
+positive_bounded,Curve25519,Bounded BSGS recovers k < 2^20,True,True,True
+negative_budget,P-256,Exhaustive_Search within 10s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,P-256,BSGS within 10s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,P-256,Pollard_Rho within 10s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,P-256,Pohlig_Hellman within 10s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,Curve25519,Exhaustive_Search within 10s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,Curve25519,BSGS within 10s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,Curve25519,Pollard_Rho within 10s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,Curve25519,Pohlig_Hellman within 10s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,P-256,Exhaustive_Search within 30s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,P-256,BSGS within 30s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,P-256,Pollard_Rho within 30s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,P-256,Pohlig_Hellman within 30s,not recovered,"TIMEOUT, recovered=False",True
+negative_budget,Curve25519,Exhaustive_Search within 30s,not recovered,"TIMEOUT, recovered=False",True
+extrapolation,P-256,BSGS extrapolated cost >= 2^80,>= 2^80 ops,2^116.4 ops,True
+extrapolation,P-256,Pollard_Rho extrapolated cost >= 2^80,>= 2^80 ops,2^114.4 ops,True
+extrapolation,Curve25519,BSGS extrapolated cost >= 2^80,>= 2^80 ops,2^115.0 ops,True
+extrapolation,Curve25519,Pollard_Rho extrapolated cost >= 2^80,>= 2^80 ops,2^113.1 ops,True
+extrapolation,P-256,BSGS extrapolated cost >= 2^80,>= 2^80 ops,2^116.4 ops,True
+extrapolation,P-256,Pollard_Rho extrapolated cost >= 2^80,>= 2^80 ops,2^114.4 ops,True
+extrapolation,Curve25519,BSGS extrapolated cost >= 2^80,>= 2^80 ops,2^115.0 ops,True
+extrapolation,Curve25519,Pollard_Rho extrapolated cost >= 2^80,>= 2^80 ops,2^113.1 ops,True
+extrapolation,P-256,BSGS extrapolated cost >= 2^80,>= 2^80 ops,2^116.4 ops,True
+extrapolation,P-256,Pollard_Rho extrapolated cost >= 2^80,>= 2^80 ops,2^114.4 ops,True
+extrapolation,Curve25519,BSGS extrapolated cost >= 2^80,>= 2^80 ops,2^115.0 ops,True
+extrapolation,Curve25519,Pollard_Rho extrapolated cost >= 2^80,>= 2^80 ops,2^113.1 ops,True
+timing_positive,P-256 Double-and-Add (pure Python),timing leak vs Hamming weight,leak,"t=-41.2, Δ=93.0%",True
+timing_negative,P-256 OpenSSL backend,timing leak vs Hamming weight,no leak,"t=-0.4, Δ=0.0%",True
+timing_negative,X25519 Montgomery ladder,timing leak vs Hamming weight,no leak,"t=-0.0, Δ=-1.1%",True
+x25519_edge,Curve25519,"clamped scalar ≡ 0 (mod 8), bit254=1, bit255=0",PASS,PASS,True
+x25519_edge,Curve25519,"low-order points u ∈ {0,1} -> output = 0",PASS,PASS,True
+x25519_edge,Curve25519,bit 255 của u bị mặt nạ (RFC 7748),PASS,PASS,True
+x25519_edge,Curve25519,Diffie–Hellman commutes,PASS,PASS,True
